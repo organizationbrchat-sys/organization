@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Навигация по беседам организаций</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#0b0e14;
+    --card:#151b25;
+    --card-2:#1b2230;
+    --line:#242c3a;
+    --text:#e8eef7;
+    --muted:#8c98ab;
+    --accent:#6c7cff;
+    --radius:16px;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1100px 550px at 50% -200px,#1a2338 0%,var(--bg) 60%) no-repeat,var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    min-height:100vh;
+    line-height:1.5;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+  /* ---------- HEADER ---------- */
+  header.site{
+    position:sticky;top:0;z-index:10;
+    backdrop-filter:blur(12px);
+    background:rgba(11,14,20,.78);
+    border-bottom:1px solid var(--line);
+  }
+  .site-inner{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px;font-size:16px}
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+  nav a{padding:8px 14px;border-radius:10px;color:var(--muted);font-weight:600;font-size:14px;transition:.2s}
+  nav a:hover{color:var(--text);background:var(--card)}
+  nav a.active{color:#fff;background:var(--card-2)}
+
+  main{padding:36px 0 80px}
+
+  /* ---------- HERO ---------- */
+  .hero h1{font-size:clamp(26px,4vw,40px);margin:0 0 10px;letter-spacing:-.5px}
+  .lead{color:var(--muted);max-width:660px;margin:0 0 28px;font-size:15px}
+
+  /* ---------- PARTNER BANNER ---------- */
+  .partner{
+    display:block;position:relative;padding:24px;border-radius:20px;
+    background:linear-gradient(135deg,#1b2340,#151b25 65%);
+    border:1px solid #2b3a63;overflow:hidden;margin-bottom:36px;
+    transition:transform .25s,border-color .25s,box-shadow .25s;
+  }
+  .partner::after{
+    content:"";position:absolute;width:260px;height:260px;right:-90px;top:-120px;
+    background:radial-gradient(circle,rgba(108,124,255,.35),transparent 70%);
+    pointer-events:none;
+  }
+  .partner:hover{transform:translateY(-3px);border-color:#41528f;box-shadow:0 24px 48px -26px #3a4a8f}
+  .partner-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .partner h2{margin:14px 0 6px;font-size:clamp(20px,2.6vw,26px)}
+  .partner h2 span{color:var(--muted);font-weight:600}
+  .partner p{margin:0;color:var(--muted);max-width:640px;font-size:14px}
+  .partner-arrow{font-size:22px;color:#8f9dff}
+  .badge{
+    display:inline-block;font-size:11px;letter-spacing:1px;text-transform:uppercase;
+    font-weight:700;color:#b9c4ff;background:rgba(108,124,255,.15);
+    border:1px solid rgba(108,124,255,.45);padding:4px 10px;border-radius:999px;
+  }
+
+  /* ---------- CHAT GRID ---------- */
+  .section-title{font-size:18px;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+  .count{font-size:12px;color:var(--muted);background:var(--card-2);padding:2px 9px;border-radius:999px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+
+  .card{
+    position:relative;display:flex;flex-direction:column;padding:20px;
+    border-radius:var(--radius);background:var(--card);border:1px solid var(--line);
+    transition:transform .2s,background .2s,border-color .2s;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:var(--c,var(--accent));opacity:.9;
+  }
+  .card:hover{background:var(--card-2);border-color:#33405a;transform:translateY(-3px)}
+  .card-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .card-dot{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+  .card-tag{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+  .card h3{margin:0 0 6px;font-size:20px;letter-spacing:.3px}
+  .card p{margin:0 0 18px;color:var(--muted);font-size:13px}
+  .card-go{margin-top:auto;font-size:13px;font-weight:700;color:#aeb8ff}
+
+  /* ---------- DETAIL PAGE ---------- */
+  .back{display:inline-block;margin-bottom:22px;color:var(--muted);font-size:14px;font-weight:600}
+  .back:hover{color:var(--text)}
+
+  .detail-head{
+    margin-bottom:24px;padding-left:18px;
+    border-left:3px solid var(--c,var(--accent));
+  }
+  .detail-head h1{
+    margin:8px 0 6px;font-size:clamp(23px,3.4vw,34px);
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .detail-head p{margin:0;color:var(--muted);font-size:14px}
+  .detail-dot{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);flex:none}
+
+  .inline-link{border-bottom:1px dashed rgba(108,124,255,.6);transition:.2s}
+  .inline-link:hover{color:#aeb8ff;border-bottom-color:#aeb8ff}
+
+  .links{display:flex;flex-direction:column;gap:10px}
+  .link-row{
+    display:flex;align-items:center;gap:14px;padding:16px 18px;
+    border-radius:14px;background:var(--card);border:1px solid var(--line);
+    transition:transform .2s,background .2s,border-color .2s;
+  }
+  .link-row:hover{background:var(--card-2);border-color:#33405a;transform:translateX(4px)}
+  .link-ico{
+    font-size:19px;width:42px;height:42px;display:grid;place-items:center;
+    border-radius:12px;background:var(--card-2);flex:none;
+  }
+  .link-text{display:flex;flex-direction:column;min-width:0}
+  .link-text strong{font-size:15px}
+  .link-text small{color:var(--muted);font-size:12.5px}
+  .link-arrow{margin-left:auto;color:var(--muted);font-size:16px;flex:none}
+  .link-row:hover .link-arrow{color:var(--accent)}
+
+  footer.site{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px;text-align:center}
+
+  @media (max-width:520px){
+    .site-inner{gap:8px;padding:8px 0}
+    nav{margin-left:0;width:100%}
+    nav a{padding:7px 11px;font-size:13px}
+    main{padding:24px 0 60px}
+    .partner{padding:20px}
+    .link-row{padding:14px}
+    .link-ico{width:36px;height:36px;font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <a class="logo" href="#/"><span class="dot"></span>OBC · Навигация</a>
+    <nav>
+      <a href="#/" data-nav="home">Беседы</a>
+      <a href="#/bot" data-nav="bot">Партнёр</a>
+      <a href="#/rules" data-nav="rules">Правила</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<footer class="site">
+  <div class="wrap">Organisation Chat Bot (OCB) — официальный партнёр · Навигация по беседам организаций</div>
+</footer>
+
+<script>
+/* ============================= ДАННЫЕ ============================= */
+
+const CHATS = [
+  {
+    id: 'gaming-chat',
+    name: 'GAMING CHAT',
+    color: '#5865f2',
+    join:   'https://vk.me/join/rmOjYlUfAFkVsz4E7Rob0xO7pvXpH8wmCxo=',
+    mod:    'https://docs.google.com/forms/d/e/1FAIpQLSeXAD68x6P8jVXoZ2hUvjttz4T6bFYY6O2PpHRKwgGbEeDPyQ/viewform',
+    report: 'https://docs.google.com/forms/d/e/1FAIpQLSexcIXrhyk8_pdL__w5oqarUQ-JpojR6fQ6w0_LQfw-nT3DpQ/viewform',
+    appeal: 'https://docs.google.com/forms/d/e/1FAIpQLSdos36Dl6cMgnoPmIIdZ1SQ3eJbTRo892kQP1VGPekG-W2BPg/viewform'
+  },
+  {
+    id: 'red',
+    name: 'RED⁰¹',
+    color: '#ff4d4d',
+    join:   'https://vk.me/join/pI764EoerqWdeNec3F6dHpLygl4nceeu4W0=',
+    mod:    'https://docs.google.com/forms/d/e/1FAIpQLSfmfnwD3pvVFQ_NXkI0pkdmG74l4HdhJ6FTDUVIoWvnEl-ebQ/viewform',
+    report: 'https://docs.google.com/forms/d/e/1FAIpQLSesYsL2dE5hBONxHbqPebJqNGG1V5P4Wwat61C72VTfpARFFw/viewform',
+    appeal: 'https://docs.google.com/forms/d/e/1FAIpQLScJk2gZfhH2woIuEuvMFmoYuAB_sRypVOqy4zbzbm3NXiVCmw/viewform'
+  },
+  {
+    id: 'kazan',
+    name: 'KAZAN²⁷',
+    color: '#00b894',
+    join:   'https://vk.me/join/u6t/m_ArCfDPs5nZjabKYVBd6Xhc7foLt3k=',
+    mod:    'https://docs.google.com/forms/d/e/1FAIpQLSep1npry8VOgAT9usQqBOKzNRpvf2Pr0KOmPY4-USY3De4nmw/viewform',
+    report: 'https://docs.google.com/forms/d/e/1FAIpQLSddvubKf-AVTDLTjGADrawah52zj-IwPI5_R1t9yJsvMfsSSg/viewform',
+    appeal: 'https://docs.google.com/forms/d/e/1FAIpQLScJpBStoqS8-8wDji3xoLDcGuQRlHsDBL94g3-i0_VJ9UG6SA/viewform'
+  },
+  {
+    id: 'ekb',
+    name: 'EKB³¹',
+    color: '#f0a500',
+    join:   'https://vk.me/join/4cyIk0T2vNmBOo61yBy8xLj7SjSmKihrnls=',
+    mod:    'https://docs.google.com/forms/d/e/1FAIpQLSdH9OLGlU_Pplrxhc4tIG5QcJ4RnboHymemvED1mRB4zA_usQ/viewform',
+    report: 'https://docs.google.com/forms/d/e/1FAIpQLSfrqCisL-hKCBJb9cfB3HkGVghA4IhjWyI4Aep5KgSdqi3DQQ/viewform',
+    appeal: 'https://docs.google.com/forms/d/e/1FAIpQLSeFSoJHNCqbAhmVCKur0SARQPp7FtlWlA-617j9MqEFlYThmA/viewform'
+  },
+  {
+    id: 'volgograd',
+    name: 'VOLGOGRAD³⁹',
+    color: '#2d9cdb',
+    join:   'https://vk.me/join/moWfi1jlZogYveZUDQ7Mfs4er1vHmd3Ptx4=',
+    mod:    'https://docs.google.com/forms/d/e/1FAIpQLSddOGnQWD0kPMWvvy0PWdDE787TAICFzxGMxUyWpLr2gVkrzg/viewform',
+    report: 'https://docs.google.com/forms/d/e/1FAIpQLScZW3RVZy6DunMdNs-R5IFyLRxBQk2G6U5zjjsDtyaSttAgLA/viewform',
+    appeal: 'https://docs.google.com/forms/d/e/1FAIpQLSeYvXNTBy5RBtV8TuNxZyAlKHNe11cc1YiaBJ6KbohoZV9OAw/viewform'
+  },
+  {
+    id: 'makhachkala',
+    name: 'MAKHACHKALA⁴²',
+    color: '#9b51e0',
+    join:   'https://vk.me/join/yhWs8Z_/lP9bNVwH_NFEJm51tuhCtUAvIXE=',
+    mod:    'https://docs.google.com/forms/d/e/1FAIpQLSdLNlFf80hiJuWOuTbgCC2WEHDld-_1LwX7o15auOQOGGrjQQ/viewform',
+    report: 'https://docs.google.com/forms/d/e/1FAIpQLSc_wq65t850zIwdbJWz1FUgpOcdjzVplGo36FdzFySzFMms5Q/viewform',
+    appeal: 'https://docs.google.com/forms/d/e/1FAIpQLSc1HmReYE1NvxJOtkRE42Q9ESIjViL12Lw6VlEvLxPJZLNWpA/viewform'
+  },
+  {
+    id: 'orel',
+    name: 'OREL⁶⁷',
+    color: '#e67e22',
+    join:   'https://vk.me/join/PYFsKv8kB_XmFIxxF9Y9qgXHAgAKF5C95ig=',
+    mod:    'https://docs.google.com/forms/d/e/1FAIpQLSeYvTPoSbPkVNeAAMUJ-GgdbEk8mWEmatoc5D4URH-xsgjznQ/viewform',
+    report: 'https://docs.google.com/forms/d/e/1FAIpQLSf_zwAbQpBoBN3rLnSJaBtDj6CyRsgvJYyzEolguXyVtcSZ4A/viewform',
+    appeal: 'https://docs.google.com/forms/d/e/1FAIpQLScOL0jYiI0wUBMu49DEbikc2OFzIatcMSTCOkYuuubx2SepQQ/viewform'
+  }
+];
+
+const BOT = {
+  name: 'Organisation Chat Bot (OCB)',
+  url:       'https://vk.ru/orgbot_vk',
+  tester:    'https://vk.ru/topic-242393824_67974894',
+  bugs:      'https://vk.ru/topic-239853867_69257512',
+  commands:  'https://vk.ru/topic-242393824_68244217'
+};
+
+const RULES = [
+  {
+    icon: '📜',
+    title: 'Правила бесед организаций',
+    sub: 'Общие правила для всех бесед',
+    url: 'https://vk.ru/@fraksiibr-pravila-besed'
+  },
+  {
+    icon: '🎮',
+    title: 'Правила GAMING CHAT',
+    sub: 'Правила конкретно беседы GAMING CHAT',
+    url: 'https://vk.ru/@fraksiibr-pravilagc'
+  },
+  {
+    icon: '🤖',
+    title: 'Правила бота',
+    sub: 'Правила использования Organisation Chat Bot',
+    url: 'https://m.vk.ru/@orgbot_vk-pravila-bota'
+  }
+];
+
+/* ============================= ШАБЛОНЫ ============================= */
+
+const app = document.getElementById('app');
+
+function linkRow(icon, title, sub, url) {
+  return `
+    <a class="link-row" href="${url}" target="_blank" rel="noopener noreferrer">
+      <span class="link-ico">${icon}</span>
+      <span class="link-text">
+        <strong>${title}</strong>
+        <small>${sub}</small>
+      </span>
+      <span class="link-arrow">↗</span>
+    </a>`;
+}
+
+function chatCard(c) {
+  return `
+    <a class="card" href="#/chat/${c.id}" style="--c:${c.color}">
+      <div class="card-head">
+        <span class="card-dot"></span>
+        <span class="card-tag">Беседа</span>
+      </div>
+      <h3>${c.name}</h3>
+      <p>Вход · Модераторы · Жалобы · Обжалование</p>
+      <span class="card-go">Открыть ресурсы →</span>
+    </a>`;
+}
+
+/* ============================= СТРАНИЦЫ ============================= */
+
+function renderHome() {
+  return `
+    <section class="hero">
+      <h1>Беседы организаций</h1>
+      <p class="lead">Выберите беседу, чтобы открыть её ресурсы: вход в беседу, заявка на модератора,
+      жалоба на модератора или игрока и обжалование наказания.</p>
+    </section>
+
+    <a class="partner" href="#/bot">
+      <div class="partner-top">
+        <span class="badge">Официальный партнёр</span>
+        <span class="partner-arrow">→</span>
+      </div>
+      <h2>${BOT.name}</h2>
+      <p>Наш бот: переход на страницу бота, заявка на тестировщика, баг-трекер и список команд.</p>
+    </a>
+
+    <h2 class="section-title">Беседы <span class="count">${CHATS.length}</span></h2>
+    <div class="grid">
+      ${CHATS.map(chatCard).join('')}
+    </div>
+  `;
+}
+
+function renderChat(c) {
+  return `
+    <a class="back" href="#/">← Все беседы</a>
+
+    <div class="detail-head" style="--c:${c.color}">
+      <span class="badge">Ресурсы беседы</span>
+      <h1><span class="detail-dot"></span>${c.name}</h1>
+      <p>Все ресурсы этой беседы в одном месте</p>
+    </div>
+
+    <div class="links">
+      ${linkRow('💬', 'Перейти в беседу', 'Присоединиться к ' + c.name, c.join)}
+      ${linkRow('🛡️', 'Подать заявку на модератора беседы', 'Анкета для будущих модераторов', c.mod)}
+      ${linkRow('⚠️', 'Подать жалобу на модератора или игрока', 'Форма для обращений и жалоб', c.report)}
+      ${linkRow('⚖️', 'Подать обжалование наказания', 'Пересмотр выданного наказания', c.appeal)}
+    </div>
+  `;
+}
+
+function renderBot() {
+  return `
+    <a class="back" href="#/">← На главную</a>
+
+    <div class="detail-head">
+      <span class="badge">Официальный партнёр</span>
+      <h1>
+        <a class="inline-link" href="${BOT.url}" target="_blank" rel="noopener noreferrer">${BOT.name}</a>
+      </h1>
+      <p>Ресурсы бота: страница бота, тестирование, баг-трекер и команды.</p>
+    </div>
+
+    <div class="links">
+      ${linkRow('🤖', 'Перейти на страницу бота', 'Официальная страница OCB во ВКонтакте', BOT.url)}
+      ${linkRow('🧪', 'Подать заявку на тестировщика', 'Участие в тестировании новых функций', BOT.tester)}
+      ${linkRow('🐞', 'Баг-трекер', 'Сообщить об ошибке или проблеме', BOT.bugs)}
+      ${linkRow('⌨️', 'Команды бота', 'Полный список команд Organisation Chat Bot', BOT.commands)}
+    </div>
+  `;
+}
+
+function renderRules() {
+  return `
+    <a class="back" href="#/">← На главную</a>
+
+    <div class="detail-head">
+      <span class="badge">Документация</span>
+      <h1>Правила</h1>
+      <p>Правила бесед организаций, беседы GAMING CHAT и бота OCB.</p>
+    </div>
+
+    <div class="links">
+      ${RULES.map(r => linkRow(r.icon, r.title, r.sub, r.url)).join('')}
+    </div>
+  `;
+}
+
+/* ============================= РОУТИНГ ============================= */
+
+function setActiveNav(key) {
+  document.querySelectorAll('nav a[data-nav]').forEach(a => {
+    a.classList.toggle('active', a.dataset.nav === key);
+  });
+}
+
+function router() {
+  const hash = location.hash || '#/';
+
+  // /chat/<id>
+  if (hash.startsWith('#/chat/')) {
+    const id = hash.slice('#/chat/'.length);
+    const chat = CHATS.find(c => c.id === id);
+    if (chat) {
+      app.innerHTML = renderChat(chat);
+      document.title = chat.name + ' — ресурсы беседы';
+      setActiveNav('home');
+      window.scrollTo(0, 0);
+      return;
+    }
+  }
+
+  if (hash === '#/bot') {
+    app.innerHTML = renderBot();
+    document.title = 'Organisation Chat Bot (OCB) — партнёр';
+    setActiveNav('bot');
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  if (hash === '#/rules') {
+    app.innerHTML = renderRules();
+    document.title = 'Правила';
+    setActiveNav('rules');
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  // Главная
+  app.innerHTML = renderHome();
+  document.title = 'Навигация по беседам организаций';
+  setActiveNav('home');
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('hashchange', router);
+router();
+</script>
+</body>
+  </html>

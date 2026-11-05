@@ -46,7 +46,16 @@
 
   /* ---------- HERO ---------- */
   .hero h1{font-size:clamp(26px,4vw,40px);margin:0 0 10px;letter-spacing:-.5px}
-  .lead{color:var(--muted);max-width:660px;margin:0 0 28px;font-size:15px}
+  .lead{color:var(--muted);max-width:720px;margin:0 0 16px;font-size:15px}
+  .about-note{
+    color:var(--muted);font-size:13.5px;max-width:760px;
+    background:var(--card);border:1px solid var(--line);
+    border-left:3px solid var(--accent);
+    border-radius:12px;padding:16px 20px;margin:0 0 30px;
+  }
+  .about-note strong{color:var(--text);display:block;margin-bottom:8px;font-size:14px}
+  .about-note ul{margin:0;padding-left:18px}
+  .about-note li{margin:4px 0}
 
   /* ---------- PARTNER BANNER ---------- */
   .partner{
@@ -63,7 +72,6 @@
   .partner:hover{transform:translateY(-3px);border-color:#41528f;box-shadow:0 24px 48px -26px #3a4a8f}
   .partner-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .partner h2{margin:14px 0 6px;font-size:clamp(20px,2.6vw,26px)}
-  .partner h2 span{color:var(--muted);font-weight:600}
   .partner p{margin:0;color:var(--muted);max-width:640px;font-size:14px}
   .partner-arrow{font-size:22px;color:#8f9dff}
   .badge{
@@ -129,7 +137,102 @@
   .link-arrow{margin-left:auto;color:var(--muted);font-size:16px;flex:none}
   .link-row:hover .link-arrow{color:var(--accent)}
 
+  .bot-head-block{
+    display:flex;align-items:center;gap:14px;
+    padding:18px 20px;border-radius:16px;margin-bottom:20px;
+    background:linear-gradient(135deg,#1b2340,#151b25 70%);
+    border:1px solid #2b3a63;
+    transition:transform .2s,border-color .2s;
+  }
+  .bot-head-block:hover{transform:translateY(-2px);border-color:#41528f}
+  .bot-ava{
+    width:50px;height:50px;flex:none;border-radius:14px;
+    display:grid;place-items:center;font-size:23px;
+    background:rgba(108,124,255,.18);border:1px solid rgba(108,124,255,.45);
+  }
+  .bot-head-info{display:flex;flex-direction:column;min-width:0}
+  .bot-head-info .role{font-size:11px;letter-spacing:.8px;text-transform:uppercase;font-weight:700;color:#b9c4ff}
+  .bot-head-info .name{font-size:16px;font-weight:800;margin-top:2px}
+  .bot-head-info .sub{font-size:12.5px;color:var(--muted)}
+  .bot-head-arrow{margin-left:auto;color:#8f9dff;font-size:17px;flex:none}
+
+  /* ---------- STAFF / РУКОВОДСТВО ---------- */
+  .staff-branches{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  }
+  .branch{
+    padding:18px;border-radius:18px;
+    background:var(--card);border:1px solid var(--line);
+    position:relative;overflow:hidden;
+  }
+  .branch::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:var(--c,var(--accent));
+  }
+  .branch-title{
+    margin:0 0 14px;font-size:14px;font-weight:800;letter-spacing:1.2px;
+    text-transform:uppercase;color:var(--text);
+    display:flex;align-items:center;gap:9px;
+  }
+  .branch-title .b-dot{
+    width:9px;height:9px;border-radius:50%;background:var(--c);
+    box-shadow:0 0 10px var(--c);flex:none;
+  }
+  .branch-stack{display:flex;flex-direction:column;gap:10px;position:relative}
+  .branch-stack .person{background:var(--card-2)}
+
+  .person{
+    display:flex;align-items:center;gap:13px;padding:15px 16px;
+    border-radius:14px;background:var(--card);border:1px solid var(--line);
+    transition:transform .2s,background .2s,border-color .2s;
+    position:relative;
+  }
+  a.person:hover{background:var(--card-2);border-color:#33405a;transform:translateY(-2px)}
+  .person-ava{
+    width:44px;height:44px;flex:none;border-radius:50%;
+    display:grid;place-items:center;font-size:19px;
+    background:var(--card);border:1px solid var(--line);
+  }
+  .person-info{display:flex;flex-direction:column;min-width:0}
+  .person-role{font-size:11px;letter-spacing:.8px;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .person-name{font-size:15px;font-weight:700;margin-top:2px}
+  .person-sub{font-size:12.5px;color:var(--muted)}
+  .person-arrow{margin-left:auto;color:var(--muted);font-size:15px;flex:none}
+  a.person:hover .person-arrow{color:var(--accent)}
+
+  .person.vacant{border-style:dashed;opacity:.85}
+  .person.vacant .person-ava{color:var(--muted)}
+  .person.vacant .person-name{color:var(--muted)}
+
+  .quality-wrap{
+    margin-top:18px;padding:20px;border-radius:16px;
+    background:linear-gradient(135deg,#2a2313,#151b25 70%);
+    border:1px solid #5a4a1e;
+    position:relative;overflow:hidden;
+    transition:transform .2s,border-color .2s;
+    display:block;
+  }
+  .quality-wrap::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#f0a500;
+  }
+  a.quality-wrap:hover{transform:translateY(-2px);border-color:#8a6d1f}
+  .quality-wrap .person{background:transparent;border:none;padding:0}
+  .quality-label{
+    font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:800;
+    color:#ffd27a;margin:0 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .quality-label::before{
+    content:"";width:8px;height:8px;border-radius:50%;background:#f0a500;
+    box-shadow:0 0 10px #f0a500;
+  }
+  a.quality-wrap:hover .person-name{color:#ffd27a}
+
   footer.site{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px;text-align:center}
+
+  @media (max-width:700px){
+    .staff-branches{grid-template-columns:1fr;gap:14px}
+  }
 
   @media (max-width:520px){
     .site-inner{gap:8px;padding:8px 0}
@@ -149,7 +252,8 @@
     <a class="logo" href="#/"><span class="dot"></span>OBC · Навигация</a>
     <nav>
       <a href="#/" data-nav="home">Беседы</a>
-      <a href="#/bot" data-nav="bot">Партнёр</a>
+      <a href="#/bot" data-nav="bot">Наш бот</a>
+      <a href="#/staff" data-nav="staff">Руководство</a>
       <a href="#/rules" data-nav="rules">Правила</a>
     </nav>
   </div>
@@ -235,7 +339,8 @@ const BOT = {
   url:       'https://vk.ru/orgbot_vk',
   tester:    'https://vk.ru/topic-242393824_67974894',
   bugs:      'https://vk.ru/topic-239853867_69257512',
-  commands:  'https://vk.ru/topic-242393824_68244217'
+  commands:  'https://organizationbrchat-sys.github.io/comandsbota/',
+  leadTester: 'https://vk.com/id416007981'
 };
 
 const RULES = [
@@ -258,6 +363,36 @@ const RULES = [
     url: 'https://m.vk.ru/@orgbot_vk-pravila-bota'
   }
 ];
+
+/* ============================= РУКОВОДСТВО ============================= */
+
+const BRANCH_MOD = {
+  key: 'mod',
+  title: 'Модерация',
+  color: '#5865f2',
+  people: [
+    { role: 'Руководитель модерации', name: 'Руководитель модерации', url: 'https://vk.ru/id611791807', icon: '🛡️' },
+    { role: 'Зам. Руководителя модерации', name: 'Зам. Руководителя модерации', url: 'https://vk.com/id795106210', icon: '🛡️' },
+    { role: 'Куратор главных модераторов', name: 'Куратор главных модераторов', url: 'https://vk.com/id389831577', icon: '⭐' }
+  ]
+};
+
+const BRANCH_BOT = {
+  key: 'bot',
+  title: 'Бот',
+  color: '#00b894',
+  people: [
+    { role: 'Руководитель бота', name: 'Руководитель бота', url: 'https://vk.ru/id442706122', icon: '🤖' },
+    { role: 'Зам. Руководителя бота', name: 'Зам. Руководителя бота', url: null, icon: '🤖', vacant: true }
+  ]
+};
+
+const QUALITY = {
+  role: 'Контроль качества',
+  name: 'Контроль качества',
+  url: 'https://vk.com/id567753747',
+  icon: '🔎'
+};
 
 /* ============================= ШАБЛОНЫ ============================= */
 
@@ -288,6 +423,22 @@ function chatCard(c) {
     </a>`;
 }
 
+function personCard(p) {
+  const inner = `
+    <span class="person-ava">${p.icon}</span>
+    <span class="person-info">
+      <span class="person-role">${p.url ? 'VK страница' : 'Место'}</span>
+      <span class="person-name">${p.name}</span>
+      ${p.vacant ? '<span class="person-sub">Место вакантно</span>' : ''}
+    </span>
+    ${p.url ? '<span class="person-arrow">↗</span>' : ''}
+  `;
+  if (p.url) {
+    return `<a class="person" href="${p.url}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
+  }
+  return `<div class="person vacant">${inner}</div>`;
+}
+
 /* ============================= СТРАНИЦЫ ============================= */
 
 function renderHome() {
@@ -296,6 +447,14 @@ function renderHome() {
       <h1>Беседы организаций</h1>
       <p class="lead">Выберите беседу, чтобы открыть её ресурсы: вход в беседу, заявка на модератора,
       жалоба на модератора или игрока и обжалование наказания.</p>
+      <div class="about-note">
+        <strong>Для чего созданы данные беседы организаций?</strong>
+        <ul>
+          <li>Для общения и развлечений между игроками серверов BLACK RUSSIA.</li>
+          <li>Для взаимодействия между организациями, обмена информацией и решения общих вопросов.</li>
+          <li>Для публикации наборов и объявлений.</li>
+        </ul>
+      </div>
     </section>
 
     <a class="partner" href="#/bot">
@@ -304,7 +463,7 @@ function renderHome() {
         <span class="partner-arrow">→</span>
       </div>
       <h2>${BOT.name}</h2>
-      <p>Наш бот: переход на страницу бота, заявка на тестировщика, баг-трекер и список команд.</p>
+      <p>Наш бот: переход на страницу бота, заявка на тестировщика, баг-трекер, команды и главный тестировщик.</p>
     </a>
 
     <h2 class="section-title">Беседы <span class="count">${CHATS.length}</span></h2>
@@ -339,11 +498,19 @@ function renderBot() {
 
     <div class="detail-head">
       <span class="badge">Официальный партнёр</span>
-      <h1>
-        <a class="inline-link" href="${BOT.url}" target="_blank" rel="noopener noreferrer">${BOT.name}</a>
-      </h1>
-      <p>Ресурсы бота: страница бота, тестирование, баг-трекер и команды.</p>
+      <h1>Наш бот — ${BOT.name}</h1>
+      <p>Ресурсы бота: страница бота, тестирование, баг-трекер, команды и главный тестировщик.</p>
     </div>
+
+    <a class="bot-head-block" href="${BOT.leadTester}" target="_blank" rel="noopener noreferrer">
+      <span class="bot-ava">🧪</span>
+      <span class="bot-head-info">
+        <span class="role">Главный тестировщик</span>
+        <span class="name">Главный тестировщик бота</span>
+        <span class="sub">Курирует тестирование и проверку функций OCB</span>
+      </span>
+      <span class="bot-head-arrow">↗</span>
+    </a>
 
     <div class="links">
       ${linkRow('🤖', 'Перейти на страницу бота', 'Официальная страница OCB во ВКонтакте', BOT.url)}
@@ -351,6 +518,38 @@ function renderBot() {
       ${linkRow('🐞', 'Баг-трекер', 'Сообщить об ошибке или проблеме', BOT.bugs)}
       ${linkRow('⌨️', 'Команды бота', 'Полный список команд Organisation Chat Bot', BOT.commands)}
     </div>
+  `;
+}
+
+function renderStaff() {
+  const branchBlock = (b) => `
+    <div class="branch" style="--c:${b.color}">
+      <h2 class="branch-title"><span class="b-dot"></span>${b.title}</h2>
+      <div class="branch-stack">
+        ${b.people.map(personCard).join('')}
+      </div>
+    </div>
+  `;
+
+  return `
+    <a class="back" href="#/">← На главную</a>
+
+    <div class="detail-head">
+      <span class="badge">Команда</span>
+      <h1>Руководство</h1>
+      <p>Структура управления: направления «Модерация» и «Бот»,
+      а также общий контроль качества вне веток.</p>
+    </div>
+
+    <div class="staff-branches">
+      ${branchBlock(BRANCH_MOD)}
+      ${branchBlock(BRANCH_BOT)}
+    </div>
+
+    <a class="quality-wrap" href="${QUALITY.url}" target="_blank" rel="noopener noreferrer">
+      <span class="quality-label">Вне веток</span>
+      ${personCard(QUALITY)}
+    </a>
   `;
 }
 
@@ -396,8 +595,16 @@ function router() {
 
   if (hash === '#/bot') {
     app.innerHTML = renderBot();
-    document.title = 'Organisation Chat Bot (OCB) — партнёр';
+    document.title = 'Наш бот — Organisation Chat Bot (OCB)';
     setActiveNav('bot');
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  if (hash === '#/staff') {
+    app.innerHTML = renderStaff();
+    document.title = 'Руководство';
+    setActiveNav('staff');
     window.scrollTo(0, 0);
     return;
   }
@@ -421,4 +628,4 @@ window.addEventListener('hashchange', router);
 router();
 </script>
 </body>
-  </html>
+ </html>
